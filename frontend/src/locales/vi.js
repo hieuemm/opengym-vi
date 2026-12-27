@@ -362,7 +362,7 @@ export default {
   'Off': 'Tắt',
   'Skip': 'Bỏ qua',
   'New': 'Mới',
-  'Log': 'Nhật ký',
+  'Log': 'Ghi',
   'Goal': 'Mục tiêu',
   'Plan': 'Kế hoạch',
   'Today': 'Hôm nay',
