@@ -29,19 +29,21 @@
 /* list tiles: one quiet tint instead of a colour per row */
 :root[data-lite] .sect-b .lrow-i{background:#e2f1f3;color:#1d6f75;border-radius:8px}
 :root[data-lite] .item .lrow-i,:root[data-lite] .today-row .lrow-i{border-radius:8px}
-/* the tab bar as MasterEnglish's footer: flat, the open tab tinted with a line on top */
-:root[data-lite][data-theme="light"] #tabbar{background:#fff;padding:0 0 var(--sab);align-items:stretch;border-top:1px solid #dee2e6}
-:root[data-lite] #tabbar button,:root[data-lite] #tabbar button.start{margin:0;padding:7px 2px 6px;justify-content:flex-start;gap:4px;border-top:2px solid transparent;color:var(--label);font-size:var(--fs-caption);font-weight:400}
-:root[data-lite] #tabbar button .icn,:root[data-lite] #tabbar button.start .cir .icn{font-size:1.25rem;color:inherit}
-:root[data-lite] #tabbar button.on{background:#fff5dd;border-top-color:#ffb61e;color:#272b30;font-weight:600}
-:root[data-lite] #tabbar button.on .icn{color:#8a5a00}
-:root[data-lite] #tabbar button.start .cir{width:36px;height:20px;border-radius:10px;box-shadow:none;background:#ffb61e;color:#272b30}
-:root[data-lite] #tabbar button.start .cir .icn{font-size:.875rem}
+/* the host leaves room for the clock and the notch itself: not a second time in here */
+:root[data-lite]{--sat:0px}
+/* the tab bar is MasterEnglish's own footer (block PageDetails): 70px down to the very edge, 16px yellow icon over a 13px label in the
+   middle. That leaves 15px under the label, clear of the home bar of iPhone and Android, so no safe-area strip is added below it. */
+:root[data-lite][data-theme="light"] #tabbar{height:70px;padding:0;align-items:stretch;background:#fff;border-top:0;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+:root[data-lite] #tabbar button,:root[data-lite] #tabbar button.start{margin:0;padding:4px 2px;justify-content:center;gap:0;border-top:2px solid transparent;color:#272b30;font-size:.8125rem;line-height:19.5px;font-weight:400;letter-spacing:0}
+:root[data-lite] #tabbar button .tab-ic{height:19.5px;align-items:center}
+:root[data-lite] #tabbar button .tab-ic .icn{font-size:1rem;--icon-stroke:2;color:#ffb61e}
+:root[data-lite] #tabbar button.on{background:rgba(255,182,30,.12);border-top-color:#ffb61e;color:#272b30}
+:root[data-lite] #tabbar button.start .cir{width:32px;height:18px;margin-bottom:1.5px;border-radius:9px;box-shadow:none;background:#ffb61e;color:#272b30}
+:root[data-lite] #tabbar button.start .cir .icn{font-size:.75rem;color:inherit}
 :root[data-lite] #tabbar button.start span{color:inherit;font-weight:400}
-:root[data-lite] #tabbar button.start.on span{font-weight:600}
 :root[data-lite] #tabbar button.start.rec .cir{background:var(--orange);color:#000;box-shadow:none}
 @media (min-width:1000px){
-  :root[data-lite][data-theme="light"] #tabbar{left:0;right:0;bottom:0;transform:none;width:auto;border-width:1px 0 0;border-radius:0;box-shadow:none;justify-content:center}
+  :root[data-lite][data-theme="light"] #tabbar{left:0;right:0;bottom:0;transform:none;width:auto;border:0;border-radius:0;justify-content:center}
   :root[data-lite] #tabbar button,:root[data-lite] #tabbar button.start{flex:0 0 128px;margin:0}
   :root[data-lite] #app{padding-top:calc(var(--conn) + 16px)}
 }

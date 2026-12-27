@@ -14,6 +14,10 @@ async function start() {
     setUnavailableModules(LITE_OFF_MODULES)
     document.documentElement.dataset.lite = ''
     await connectHost()
+    // The language's words before the first drawing: the app loads them after it, so it showed English for a moment.
+    const S = (await import('../store/useStore.js')).useStore.getState().S
+    const { setLang } = await import('../lib/i18n.js')
+    await setLang(S.lang, S.enParens?.[S.lang] ?? true, S.enOnly?.[S.lang] === true).catch(() => {})
   }
   await import('../main.jsx')
   if (LITE) startSync((await import('../store/useStore.js')).useStore)

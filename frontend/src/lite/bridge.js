@@ -8,6 +8,7 @@
 //   frame -> host  { og: 1, type: 'state', slot, state, quiet }  after every change (debounced); quiet: nothing new to sync
 //   host  -> frame { og: 1, type: 'merge', slot, state }         another device's copy, merged into the running app
 //   frame -> host  { og: 1, type: 'saved', slot }                a merge has been taken in
+//   host  -> frame { og: 1, type: 'inset', bottom }              px under the phone's home bar (a frame may not see it itself)
 //
 // Merging is the app's own: an incoming copy is written the way another tab of this browser would write it, and the
 // store joins it (store/useStore.js syncFromSaved -> lib/sync-merge.ts mergeStates).
@@ -69,6 +70,8 @@ export function connectHost(timeout = 6000) {
         // Late: the app gave up waiting and already runs on what it had. Start again on the right copy.
         if (done) { window.location.reload(); return }
         finish(true)
+      } else if (m.type === 'inset') {
+        document.documentElement.style.setProperty('--native-sab', Math.min(60, Math.max(0, Number(m.bottom) || 0)) + 'px')
       } else if (m.type === 'merge' && host && String(m.slot) === slot) {
         if (started) { takeIn(m.state); post({ type: 'saved', slot }, host); flush(true) } else pendingIn = m.state
       }
