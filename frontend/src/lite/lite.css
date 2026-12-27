@@ -63,3 +63,49 @@
 .mk-pic.on .mk-ck{background:#ffb61e;color:#272b30;box-shadow:none}
 .mk-pic-zoom{position:absolute;top:104px;right:8px;display:flex;align-items:center;gap:4px;height:28px;padding:0 10px;border:1px solid #dee2e6;border-radius:14px;background:#fff;color:#272b30;font-size:.8125rem;font-weight:600}
 .mk-pic-zoom .icn{font-size:.75rem}
+/* the guide (lite/guide.jsx): the map of the gym, approved on the design canvas 27/12 */
+.lg{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:#f8f9fa;color:#272b30;outline:none}
+html:has(.lg){overflow:hidden}
+.lg h1{margin:0;font-size:1.125rem;line-height:24px;font-weight:700}
+.lg-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px calc(16px + var(--sab))}
+.lg-scroll:not(:last-child){padding-bottom:16px}
+.lg-intro{margin:6px 0 14px;font-size:.9375rem;line-height:22px}
+.lg-map{border:3px solid #272b30;border-radius:4px;background:#fff;overflow:hidden}
+.lg-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:#272b30}
+.lg-rooms button{display:flex;flex-direction:column;background:#fff;text-align:start}
+.lg-rooms svg{display:block;width:100%;height:126px}
+.lg-rooms span{padding:8px 10px 10px;font-size:.875rem;line-height:18px;font-weight:700}
+.lg-door{display:block;width:100%;min-height:44px;padding:0 12px;border-top:3px solid #272b30;background:#fff;font-size:.875rem;font-weight:700;text-align:start}
+.lg-map button.on{background:#ffe3a3}
+.lg-bar{flex:none;display:flex;align-items:center;gap:12px;padding:8px 16px;background:#fff;border-bottom:1px solid #e9ecef}
+.lg-bar h1{flex:1;min-width:0;font-size:1rem}
+.lg-bar small{font-size:.8125rem;color:#5f676e}
+.lg-sub,.lg-where{margin:0;font-size:.875rem;line-height:20px;color:#5f676e}
+.lg-where{margin-top:12px;font-size:.8125rem}
+.lg-shot{position:relative;margin:12px 0;border:1px solid #ced4da;border-radius:8px;overflow:hidden}
+.lg-shot img{display:block;width:100%;height:100%}
+.lg-pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;background:#272b30;color:#fff;font-size:.8125rem;font-weight:700;line-height:1;box-shadow:0 1px 4px rgba(39,43,48,.45)}
+.lg-pin::before{content:'';position:absolute;inset:-9px}
+.lg-pin.on{background:#ffb61e;color:#272b30;transform:scale(1.2)}
+.lg-list{margin-top:12px}
+.lg-list button{display:flex;gap:12px;align-items:flex-start;width:100%;padding:10px 8px;border-bottom:1px solid #e9ecef;text-align:start}
+.lg-list button.on{background:#fff5dd}
+.lg-list i{flex:none;width:24px;height:24px;border-radius:50%;background:#272b30;color:#fff;font-size:.8125rem;font-style:normal;font-weight:700;line-height:24px;text-align:center}
+.lg-list button.on i{background:#ffb61e;color:#272b30}
+.lg-list span{flex:1;min-width:0;font-size:.875rem;line-height:20px;color:#4f575e}
+.lg-list b{display:block;font-size:.9375rem;color:#272b30}
+.lg-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:70px;padding:0 16px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.lg-btn{flex:none;height:32px;padding:0 14px;border:1px solid #dee2e6;border-radius:16px;background:#fff;color:#272b30;font-size:.875rem;font-weight:600;white-space:nowrap;position:relative}
+.lg-btn::before{content:'';position:absolute;inset:-7px 0}
+.lg-btn.main{border-color:#ffb61e;background:#ffb61e}
+.lg-btn.dark{border-color:#6a7178;background:none;color:#fff}
+.lg button:focus-visible,.lg-tip button:focus-visible{outline:2px solid #2d9da6;outline-offset:2px}
+.lg-tip{position:fixed;top:8px;right:16px;z-index:120;width:244px;padding:12px;border-radius:8px;background:#272b30;color:#fff;font-size:.875rem;line-height:20px}
+.lg-tip::before{content:'';position:absolute;top:-7px;right:44px;border:8px solid transparent;border-top:0;border-bottom-color:#272b30}
+.lg-tip>div{display:flex;gap:8px;margin-top:10px}
+.lg.wide{flex-direction:row}
+.lg.wide>.lg-scroll{flex:3;padding:20px 24px}
+.lg.wide .lg-rooms{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lg.wide .lg-rooms svg{height:clamp(120px,24vh,190px)}
+.lg-side{flex:2;min-width:380px;max-width:520px;display:flex;flex-direction:column;border-inline-start:1px solid #e9ecef}
+.lg-side .lg-scroll{padding:20px 20px 16px}

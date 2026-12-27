@@ -12,6 +12,8 @@ import { searchWithBrands } from './lib/brand-search.js'
 import { EXDB, EXIDX, BODYPARTS, isCardio, isBodyweightEq, allExercises, byCategories, byEquipment, togglePick, smOf, warmSearch, similarExercises, exOr, isAssisted, betterWeight, beatsWeight, isCustomEx } from './lib/exercises.ts'
 import { exerciseCopy } from './lib/exercise-copy.ts'
 import { activeProfile, exAvailable, ALL_EQUIPMENT, newProfile, profileEquipment, ACC_V, kitOf, knownKit } from './lib/equipment.js'
+import { LITE } from './lib/demo.js'
+import { FIRST_GYM, noGymYet, usualEquipment } from './lite/gym.jsx'
 import { MACHINE_EQ, profileMachines, machinesOf, machineFields, machinesSummary } from './lib/machine-kinds.js'
 import { machinePickerSheet, NotHereButton } from './components/MachinePicker.jsx'
 import { activeGym, gymsOf, gymLabel, copyInventory, gymHasStack, workoutGymLabel } from './lib/gym-inventory.ts'
@@ -2399,7 +2401,7 @@ export function swapGroupSheet(choose) {
 function EquipmentProfileSheet({ profile, close }) {
   const update = useStore(s => s.update)
   const nameRef = useRef(null)
-  const [checked, setChecked] = useState(new Set(profile ? profileEquipment(profile) : []))
+  const [checked, setChecked] = useState(() => new Set(profile ? profileEquipment(profile) : LITE ? usualEquipment() : []))
   // The machines (#923) are cards of their own, one sheet deeper: null until they are edited
   // there, so a profile saved without touching them keeps its machine fields exactly as they were.
   const [kinds, setKinds] = useState(null)
@@ -2426,6 +2428,7 @@ function EquipmentProfileSheet({ profile, close }) {
         const p = newProfile(name); p.equipment = fields.equipment
         if (kit.length) p.kit = kit
         if (fields.machines?.length) p.machines = fields.machines
+        if (LITE && noGymYet(s)) s.equipFilterOn = true
         s.equipProfiles.push(p)
         if (!s.activeEquipId) s.activeEquipId = p.id
       }
@@ -2438,7 +2441,7 @@ function EquipmentProfileSheet({ profile, close }) {
     <div className="muted small" style={{ marginBottom: 14 }}>
       {t('Name it after where you train (like "Home" or "Gym"), then tick what you’ve got there.')}
     </div>
-    <TextField ref={nameRef} defaultValue={profile?.name || ''} placeholder={t('Profile name')} maxLength={40} />
+    <TextField ref={nameRef} defaultValue={profile?.name || (LITE && noGymYet(useStore.getState().S) ? FIRST_GYM : '')} placeholder={t('Profile name')} maxLength={40} />
     <div style={{ height: 12 }} />
     <div className="chips">
       {ALL_EQUIPMENT.filter(k => !MACHINE_EQ.includes(k)).map(k => (

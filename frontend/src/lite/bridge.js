@@ -8,6 +8,8 @@
 //   frame -> host  { og: 1, type: 'state', slot, state, quiet }  after every change (debounced); quiet: nothing new to sync
 //   host  -> frame { og: 1, type: 'merge', slot, state }         another device's copy, merged into the running app
 //   frame -> host  { og: 1, type: 'saved', slot }                a merge has been taken in
+//   frame -> host  { og: 1, type: 'guide', open, slot }          there is a guide, open or not: the host's header shows its button
+//   host  -> frame { og: 1, type: 'guide' }                      the button was pressed
 //   host  -> frame { og: 1, type: 'inset', bottom }              px under the phone's home bar (a frame may not see it itself)
 //
 // Merging is the app's own: an incoming copy is written the way another tab of this browser would write it, and the
@@ -26,6 +28,11 @@ export const embedded = () => { try { return window.parent !== window } catch { 
 let host = null      // the origin that answered 'ready'
 let slot = null      // whose data this is: 'local' or an account of the host
 let lastSent = null
+
+// The guide (guide.jsx): the host's header has its button. The host shows it only once this frame says it has one.
+let guideAsk = null, guideHost = null
+export function onHostGuide(ask, hosted) { guideAsk = ask; guideHost = hosted; if (started) hosted(); return () => { guideAsk = guideHost = null } }
+export const tellGuide = open => { if (host) post({ type: 'guide', open, slot }, host) }
 
 const post = (msg, origin) => { try { window.parent.postMessage({ og: 1, ...msg }, origin) } catch { /* the host is gone */ } }
 
@@ -72,6 +79,8 @@ export function connectHost(timeout = 6000) {
         finish(true)
       } else if (m.type === 'inset') {
         document.documentElement.style.setProperty('--native-sab', Math.min(60, Math.max(0, Number(m.bottom) || 0)) + 'px')
+      } else if (m.type === 'guide' && host) {
+        guideAsk?.()
       } else if (m.type === 'merge' && host && String(m.slot) === slot) {
         if (started) { takeIn(m.state); post({ type: 'saved', slot }, host); flush(true) } else pendingIn = m.state
       }
@@ -99,6 +108,7 @@ export function startSync(useStore) {
     post({ type: 'state', slot, state: text }, host)
   }
   started = true
+  guideHost?.()
   if (pendingIn) { takeIn(pendingIn); pendingIn = null }
   useStore.subscribe((s, p) => {
     if (s.S === p.S) return
