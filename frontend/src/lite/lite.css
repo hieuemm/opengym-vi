@@ -82,7 +82,7 @@ html:has(.lg){overflow:hidden}
 .lg-bar small{font-size:.8125rem;color:#5f676e}
 .lg-sub,.lg-where{margin:0;font-size:.875rem;line-height:20px;color:#5f676e}
 .lg-where{margin-top:12px;font-size:.8125rem}
-.lg-shot{position:relative;margin:12px 0;border:1px solid #ced4da;border-radius:8px;overflow:hidden}
+.lg-shot{position:relative;max-width:420px;margin:12px auto;border:1px solid #ced4da;border-radius:8px;overflow:hidden}
 .lg-shot img{display:block;width:100%;height:100%}
 .lg-pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;background:#272b30;color:#fff;font-size:.8125rem;font-weight:700;line-height:1;box-shadow:0 1px 4px rgba(39,43,48,.45)}
 .lg-pin::before{content:'';position:absolute;inset:-9px}

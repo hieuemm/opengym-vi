@@ -4,7 +4,7 @@
 // frame's localStorage is only the working copy: a browser may partition or clear a third-party frame's storage.
 //
 //   frame -> host  { og: 1, type: 'ready' }                      asked again until the host answers
-//   host  -> frame { og: 1, type: 'init', slot, state }          state: a JSON string, or null for a new person
+//   host  -> frame { og: 1, type: 'init', slot, state, guide }   guide: true when the header has the button; state: a JSON string, or null for a new person
 //   frame -> host  { og: 1, type: 'state', slot, state, quiet }  after every change (debounced); quiet: nothing new to sync
 //   host  -> frame { og: 1, type: 'merge', slot, state }         another device's copy, merged into the running app
 //   frame -> host  { og: 1, type: 'saved', slot }                a merge has been taken in
@@ -29,9 +29,10 @@ let host = null      // the origin that answered 'ready'
 let slot = null      // whose data this is: 'local' or an account of the host
 let lastSent = null
 
-// The guide (guide.jsx): the host's header has its button. The host shows it only once this frame says it has one.
-let guideAsk = null, guideHost = null
-export function onHostGuide(ask, hosted) { guideAsk = ask; guideHost = hosted; if (started) hosted(); return () => { guideAsk = guideHost = null } }
+// The guide (guide.jsx): the host's header has its button. The host shows it only once this frame says it has one,
+// and an older host without the button (init has no 'guide') gets no guide, since nothing there could close it.
+let guideAsk = null, guideHost = null, hasButton = false
+export function onHostGuide(ask, hosted) { guideAsk = ask; guideHost = hosted; if (started && hasButton) hosted(); return () => { guideAsk = guideHost = null } }
 export const tellGuide = open => { if (host) post({ type: 'guide', open, slot }, host) }
 
 const post = (msg, origin) => { try { window.parent.postMessage({ og: 1, ...msg }, origin) } catch { /* the host is gone */ } }
@@ -63,6 +64,7 @@ export function connectHost(timeout = 6000) {
       if (e.source !== window.parent || !HOSTS.includes(e.origin) || !m || m.og !== 1) return
       if (m.type === 'init' && !host) {
         host = e.origin
+        hasButton = m.guide === true
         slot = String(m.slot || 'local')
         const mineSlot = read(SLOT), theirs = parse(m.state)
         const same = mineSlot === slot && !!parse(read(KEY))
@@ -108,7 +110,7 @@ export function startSync(useStore) {
     post({ type: 'state', slot, state: text }, host)
   }
   started = true
-  guideHost?.()
+  if (hasButton) guideHost?.()
   if (pendingIn) { takeIn(pendingIn); pendingIn = null }
   useStore.subscribe((s, p) => {
     if (s.S === p.S) return
