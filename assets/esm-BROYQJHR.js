@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-882RPCam.js","./dist-CZ7xXoFl.js","./i18n-D9BmzddL.js","./index-RtecNARE.js","./index-CWyUGFCf.css"])))=>i.map(i=>d[i]);
-import{t as e}from"./index-RtecNARE.js";import{s as t}from"./dist-CZ7xXoFl.js";var n=t(`Share`,{web:()=>e(()=>import(`./web-882RPCam.js`).then(e=>new e.ShareWeb),__vite__mapDeps([0,1,2,3,4]),import.meta.url)});export{n as Share};
