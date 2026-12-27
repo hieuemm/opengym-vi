@@ -50,3 +50,16 @@
 /* data drawings in MasterEnglish's data colours: muscles teal, the year of training green (as its study calendar) */
 :root[data-lite] .bodymap{--acc:#2d9da6}
 :root[data-lite] .hm-wrap,:root[data-lite] .hm-wrap~.hm-legend{--acc:#40c463}
+/* the machine cards with a picture (lite/machines.jsx) */
+.mk-grid.mk-pics{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-items:stretch}
+.mk-pic{position:relative;display:flex;border:1px solid #e9ecef;border-radius:12px;background:#fff;overflow:hidden}
+.mk-pic.on{border-color:#ffb61e;box-shadow:inset 0 0 0 1px #ffb61e}
+.mk-pic-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:0 10px 12px;text-align:start;color:#272b30}
+.mk-pic-img{display:flex;justify-content:center;height:132px;margin-bottom:6px;padding-top:8px}
+.mk-pic-img .thumb{width:124px;height:124px;border-radius:0;background:none;object-fit:contain}
+.mk-pic .mk-n{font-weight:600}
+.mk-what{margin-top:4px;font-size:.8125rem;line-height:1.35;color:#4f575e}
+.mk-pic .mk-ck{position:absolute;top:8px;right:8px;width:24px;height:24px;background:#fff}
+.mk-pic.on .mk-ck{background:#ffb61e;color:#272b30;box-shadow:none}
+.mk-pic-zoom{position:absolute;top:104px;right:8px;display:flex;align-items:center;gap:4px;height:28px;padding:0 10px;border:1px solid #dee2e6;border-radius:14px;background:#fff;color:#272b30;font-size:.8125rem;font-weight:600}
+.mk-pic-zoom .icn{font-size:.75rem}

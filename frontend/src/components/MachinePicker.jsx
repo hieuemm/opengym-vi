@@ -10,6 +10,8 @@ import { exerciseNameText } from '../lib/format.ts'
 import {
   MACHINE_GROUPS, MACHINE_KINDS, KIND_IDS, KIND_BY_ID, KIND_COUNT, searchKinds, withoutKind, removableKind,
 } from '../lib/machine-kinds.js'
+import { LITE } from '../lib/demo.js'
+import { LiteMachineCard } from '../lite/machines.jsx'
 import Icon from './Icon.jsx'
 import { Button, SearchField } from './ui.jsx'
 
@@ -49,9 +51,10 @@ function MachinePicker({ gymName, initial, onDone, close }) {
           <button type="button" className="mk-gb" disabled={none} onClick={() => setGroup(ids, false)}
             aria-label={t('None of {0}', g.label())}>{t('None')}</button>
         </div>
-        <div className="mk-grid">
+        <div className={'mk-grid' + (LITE ? ' mk-pics' : '')}>
           {kinds.map(k => {
             const isOn = on.has(k.id)
+            if (LITE) return <LiteMachineCard key={k.id} k={k} on={isOn} toggle={toggle} />
             return <button key={k.id} type="button" className={'mk-card' + (isOn ? ' on' : '')} aria-pressed={isOn} onClick={() => toggle(k.id)}>
               <span className="mk-ic" aria-hidden="true"><Icon name={k.icon} /></span>
               <span className="mk-tx">

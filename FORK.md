@@ -12,6 +12,7 @@ A lighter, Vietnamese edition of [openGym](https://github.com/DuarteSantos8/open
 - `frontend/src/lite/`: new. Entry point, and the bridge that keeps the data with a host app when the site is shown in an iframe.
 - `VITE_LITE=1`: a static build without a server. No sign-in, sync server, AI Coach, community, integrations, watch, health, gym check-in, form videos or seasonal themes. Their code is still here.
 - The lite build also leaves out the monthly challenges, levels, week/month/year recaps, calculators, skill ladders, the report, the tour, themes, accent colours and page layout (`src/lite/keep.js`), lists the exercises with Vietnamese names first, and wears the host app's colours (`src/lite/lite.css`).
+- The machine picker shows a picture, both names and what you do on each machine (`src/lite/machines.jsx`).
 - Starts in Vietnamese, with the light theme and a light opening screen (`frontend/index.html`) in place of the logo on black.
 - Vietnamese names, descriptions and instructions for 300 exercises (`catalogue/i18n/vi.json`), and a wording fix in `frontend/src/locales/vi.js`.
 - The CI pipelines of the original project were removed.
