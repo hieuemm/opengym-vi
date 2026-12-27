@@ -3,6 +3,7 @@
 import { LITE } from '../lib/demo.js'
 import { setUnavailableModules } from '../lib/modules.js'
 import { connectHost, startSync } from './bridge.js'
+import './lite.css'
 
 // Needs a server, a phone app or another service, or is left out to keep the app light
 // (seasonal themes, form videos). The code stays, so upstream updates merge cleanly.
@@ -11,6 +12,7 @@ export const LITE_OFF_MODULES = ['coach', 'integrations', 'community', 'watch', 
 async function start() {
   if (LITE) {
     setUnavailableModules(LITE_OFF_MODULES)
+    document.documentElement.dataset.lite = ''
     await connectHost()
   }
   await import('../main.jsx')

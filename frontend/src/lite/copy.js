@@ -14,3 +14,9 @@ const EN = {
   source: 'Source code of this edition',
 }
 export const hostedNote = () => (useStore.getState().S.lang === 'vi' ? VI : EN)
+/** The line under the library's title. */
+export const libraryCount = (n, more) => (useStore.getState().S.lang === 'vi'
+  ? `${n} bài phổ biến. Gõ tên để tìm thêm ${more} bài tiếng Anh.`
+  : `${n} common exercises. Search to find ${more} more.`)
+/** A chart's period: 1 or 3 months, or a year (12). */
+export const rangeLabel = m => (useStore.getState().S.lang === 'vi' ? (m === 12 ? '1 năm' : m + ' tháng') : (m === 12 ? '1Y' : m + 'M'))

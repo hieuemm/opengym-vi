@@ -13,6 +13,7 @@ import { freezeLine } from '../lib/streak-explain.js'
 import { levelOf, earnedBadges, pinnedBadges, pinnedIds, togglePin, PIN_MAX } from '../lib/levels.js'
 import { monthLabel } from '../lib/challenge-copy.js'
 import { useUI } from '../store/useUI.js'
+import { LITE } from '../lib/demo.js'
 
 /* The week streak's extras (lib/streak.js): the best run and the freezes under the streak, the
    milestone badges on Stats, and Home's little party when a week is done or a badge is reached.
@@ -194,7 +195,7 @@ export function StreakCard ({ info, onHelp }) {
  */
 export function LevelBar ({ info }) {
   const S = useStore(s => s.S)
-  const lv = levelOf(S, info)
+  const lv = LITE ? null : levelOf(S, info)
   if (!lv) return null
   const line = t('{0} points to level {1}', lv.need, lv.n + 1)
   return <button type="button" className="level-bar" data-level={lv.n} onClick={() => profileBadgesSheet(info)} aria-haspopup="dialog"

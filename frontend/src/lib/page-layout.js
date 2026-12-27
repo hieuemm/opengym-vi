@@ -18,6 +18,8 @@
 
 import { recapPeriod } from './recap-period.ts'
 import { isOn } from './modules.js'
+import { LITE } from './demo.js'
+import { LITE_OFF_CARDS, LITE_OFF_LINKS } from '../lite/keep.js'
 
 export const PAGES = {
   home: [
@@ -72,7 +74,7 @@ export const STATS_LINKS = [
 ]
 const linksOff = S => list(S?.statsLinksOff)
 /** Whether a row of the More list is kept. */
-export const linkShown = (S, id) => !linksOff(S).includes(id)
+export const linkShown = (S, id) => !(LITE && LITE_OFF_LINKS.includes(id)) && !linksOff(S).includes(id)
 /** Keeps or drops a row of the More list. Mutates the draft `s`. */
 export function setLinkShown(s, id, on) {
   const off = linksOff(s).filter(x => x !== id)
@@ -179,7 +181,7 @@ export function orderedCards(S, page) {
 export function arrange(S, page, ids) {
   const have = new Set(ids)
   const { hidden } = layoutOf(S, page)
-  return orderedCards(S, page).map(c => c.id).filter(id => have.has(id) && !hidden.includes(id))
+  return orderedCards(S, page).map(c => c.id).filter(id => have.has(id) && !hidden.includes(id) && !(LITE && LITE_OFF_CARDS.includes(id)))
 }
 
 /** True when every card of this part of the page is hidden: the part and its index entry go too. */

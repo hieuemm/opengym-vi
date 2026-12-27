@@ -15,6 +15,7 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { t } from '../lib/i18n.js'
 import { isOn } from '../lib/modules.js'
+import { LITE } from '../lib/demo.js'
 import { useListReorder } from '../lib/use-list-reorder.js'
 import { reportCard, cardLive, liveVersion, subscribeLive } from '../lib/card-live.js'
 import Icon from './Icon.jsx'
@@ -67,6 +68,7 @@ export function Arranged({ page, items, S }) {
 }
 
 export function CustomizeLink({ page }) {
+  if (LITE) return null
   return <div className="customize-link">
     <Button size="sm" variant="ghost" className="dim" icon="layout" onClick={() => layoutSheet(page)}>{t('Customize')}</Button>
   </div>

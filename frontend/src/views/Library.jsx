@@ -24,6 +24,9 @@ import { isFav, sortFavouritesFirst, sortYoursFirst, usageOf } from '../lib/favo
 import { SeasonDeco } from '../components/Seasonal.jsx'
 import { libraryOn } from '../lib/shared-api.js'
 import { isOn } from '../lib/modules.js'
+import { LITE } from '../lib/demo.js'
+import { inShortList, SHORT_COUNT } from '../lite/keep.js'
+import { libraryCount } from '../lite/copy.js'
 
 export default function Library() {
   const nav = useNavigate()
@@ -46,7 +49,7 @@ export default function Library() {
   // The search words of every exercise, built while the phone is idle before the first letter.
   useEffect(() => { warmSearch(allExercises(useStore.getState().S)) }, [])
   // By name, and by the machine brand you gave it at a gym (#1082, lib/brand-search.js).
-  const inPart = searchWithBrands(allExercises(S).filter(e => !bp || e.bp === bp), S, q)
+  const inPart = searchWithBrands(allExercises(S).filter(e => (!bp || e.bp === bp) && (!LITE || !!q.trim() || inShortList(e, S))), S, q)
   // Kind of exercise (strength, stretching, cardio...), the same fallback as equipment below: a
   // choice the search or body part has narrowed away is ignored for now, never a dead end.
   const { on: catOn, list: base } = byCategories(inPart, cat)
@@ -104,9 +107,9 @@ export default function Library() {
         {community && <Button size="sm" variant="tinted" icon="globe" onClick={() => nav('/community')}>{t('Community')}</Button>}
         <Button size="sm" variant="tinted" icon="figureStrength" onClick={() => nav('/muscles')}>{t('By muscle')}</Button>
         {/* Bodyweight skill chains, easiest to hardest (components/Ladders.jsx). */}
-        <Button size="sm" variant="tinted" icon="stairs" onClick={laddersSheet} data-ladders>{t('Ladders')}</Button>
+        {!LITE && <Button size="sm" variant="tinted" icon="stairs" onClick={laddersSheet} data-ladders>{t('Ladders')}</Button>}
       </div>
-      <div className="sub lib-count">{ownCount
+      <div className="sub lib-count">{LITE ? libraryCount(SHORT_COUNT + ownCount, EXDB.length - SHORT_COUNT) : ownCount
         ? tn('{1} animated exercises + 1 of your own', '{1} animated exercises + {0} of your own', ownCount, EXDB.length)
         : t('{0} exercises with animations', EXDB.length)}</div>
     </div>

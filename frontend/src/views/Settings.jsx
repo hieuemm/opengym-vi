@@ -513,7 +513,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
     plan: () => (mode === 'rotation' ? t('Rotation') : t('Fixed Week')) + ' · ' + shortWeekday(weekStartOf(S)),
     units: () => (S.unit || 'kg') + ' · ' + (LANGS[lang] || lang),
     equipment: () => (S.equipFilterOn && activeProfile ? activeProfile.name : activeEquipment(S)?.name || t('Everything')),
-    look: () => themeLabel + ' · ' + accentLabel(S),
+    look: () => (LITE ? '' : themeLabel + ' · ' + accentLabel(S)),
     modules: () => { const p = presetOf(S); return p === 'custom' ? t('Custom') : presetCopy()[p][0] },
     coach: () => (coachLocal?.mode === 'server' ? t('Your server') : coachLocal?.mode === 'byok' ? t('Your API key') : t('Off')),
     data: () => '',
@@ -1097,7 +1097,17 @@ export default function Settings({ page = null, find = null, via = null, entryKe
 
     equipment: () => <EquipmentCard S={S} update={update} />,
 
-    look: () => <>
+    look: () => LITE ? <Section>
+        <DisplayRows />
+        <Row icon="figureStrength" iconTint="var(--teal)" title={t('Body diagram')}>
+          <Segmented className="seg-inline" options={[{ value: 'male', label: t('Male') }, { value: 'female', label: t('Female') }]}
+            value={S.body === 'female' ? 'female' : 'male'} onChange={v => update(s => { s.body = v })} />
+        </Row>
+        <Row icon="figureStrength" iconTint="var(--teal)" title={t('Exercise drawings')}>
+          <Segmented className="seg-inline" options={[{ value: 'male', label: t('Male') }, { value: 'female', label: t('Female') }]}
+            value={figureOf(S)} onChange={v => update(s => { s.exFigure = v })} />
+        </Row>
+      </Section> : <>
       <Section footer={DEMO || MOBILE || !user ? undefined : t('synced with your profile')}>
         <Row icon="moon" iconTint="var(--indigo)" title={t('Theme')}>
           <Segmented
@@ -1361,7 +1371,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       {/* Tutorials (components/Tour.jsx): the tour from the top, and the four short guided runs
           its closing card offers. Not over a running workout: the tour's practice session and the
           tutorials' copies would have to stand in for the real one. */}
-      <Section title={t('Tutorials')}>
+      {!LITE && <Section title={t('Tutorials')}>
         <Row icon="lightbulb" iconTint="var(--yellow)" title={t('Show the tour again')} subtitle={t('A one-minute walk around the app')} accessory="chevron"
           onClick={() => (useStore.getState().S.active ? toast(t('Finish your workout first, then the tour is all yours.')) : startTour())} />
         {TUTORIALS.map(f => {
@@ -1370,7 +1380,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             value={tutorialDone(f) ? t('Done') : null}
             onClick={() => (useStore.getState().S.active ? toast(t('Finish your workout first, then the tour is all yours.')) : startTour(null, f))} />
         })}
-      </Section>
+      </Section>}
       {/* Support: the project's own donation pages, and on the iPhone a straight line to writing a
           review. Plain links, no pop-up asking for anything (App Store 5.6.1). The Google Play build
           shows only its rating link: Play's payments policy wants Play billing for anything paid

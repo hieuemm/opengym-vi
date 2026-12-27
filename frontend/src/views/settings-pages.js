@@ -12,6 +12,7 @@ import { OFFLINE_OFF_MODULES } from '../lib/build-caps.js'
 import { available, shownThemes } from '../lib/seasonal.js'
 import { hasMotion } from '../lib/shake.js'
 import { LITE } from '../lib/demo.js'
+import { LITE_LOOK_ROWS } from '../lite/keep.js'
 import { adventOpenable } from '../lib/advent.js'
 
 // `mod`: the module (lib/modules.js) a page belongs to; with it off the page and its rows are gone,
@@ -87,6 +88,8 @@ export const onRoot = (page, ctx) => pageVisible(page, ctx) && !(page === 'zepp'
 export function pageVisible(page, ctx) {
   // A page of a module that is off (ctx.mod answers isOn for this profile; absent: all on).
   if (PAGES[page]?.mod && ctx.mod && !ctx.mod(PAGES[page].mod)) return false
+  // opengym-vi: nothing here connects to another service.
+  if (LITE && (page === 'integrations' || page === 'modules')) return false
   // opengym-vi: nothing here connects to another service.
   if (LITE && page === 'integrations') return false
   if (page === 'reminders') return !!(ctx.user || ctx.mobile)
@@ -425,6 +428,8 @@ export function searchSettings(query, ctx, tr = t) {
   const q = words.join(' ')
   const hits = []
   const consider = (entry, isPage) => {
+    if (LITE && !isPage && entry.page === 'look' && !LITE_LOOK_ROWS.includes(entry.title)) return
+    if (LITE && entry.page === 'about' && /tutorial/.test(entry.kw || '')) return
     const title = tr(entry.title)
     const opts = entry.opts || []
     // What the screen says, in the app's language: anywhere in a word, since German and others
